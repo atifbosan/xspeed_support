@@ -3,86 +3,638 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>XSpeed - Support</title>
+  <title>XSpeed — Internet Speed Tester | Support</title>
+  <meta name="description" content="XSpeed support page. Get help, contact us, and find answers to frequently asked questions." />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --accent:   #7582F4;
+      --accent2:  #a78bfa;
+      --bg:       #080810;
+      --surface:  #10101e;
+      --card:     #13131f;
+      --border:   #1e1e32;
+      --text:     #e8e8f0;
+      --muted:    #8888a8;
+      --radius:   16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #0f0f0f;
-      color: #f0f0f0;
-      padding: 40px 20px;
-      max-width: 700px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── GLOW BLOBS ── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -150px; }
+    .blob-2 { width: 500px; height: 500px; background: var(--accent2); bottom: -100px; right: -150px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 16, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .nav-logo-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.875rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--border); }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(117, 130, 244, 0.12);
+      border: 1px solid rgba(117, 130, 244, 0.3);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent2);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before { content: "●"; font-size: 8px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(117,130,244,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(117,130,244,0.45); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--card); border-color: var(--accent); }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 64px 0;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    /* ── SECTION HEADER ── */
+    .section { padding: 64px 0; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto; }
+
+    /* ── FEATURE GRID ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(117,130,244,0.06), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(117,130,244,0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .feature-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item:hover { border-color: var(--accent); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 20px 24px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: inherit;
+    }
+    .faq-question:hover { color: var(--accent2); }
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      background: rgba(117,130,244,0.12);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--accent);
+      transition: transform 0.3s;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.2s;
+      padding: 0 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 680px; margin: 0 auto; }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: block;
+    }
+    .contact-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .contact-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .contact-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .contact-detail { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── PRIVACY SECTION ── */
+    .privacy-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      max-width: 720px;
       margin: 0 auto;
     }
-    h1 { font-size: 2rem; color: #7582F4; margin-bottom: 8px; }
-    h2 { font-size: 1.2rem; color: #7582F4; margin: 32px 0 10px; }
-    p  { line-height: 1.7; color: #ccc; margin-bottom: 12px; }
-    a  { color: #7582F4; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .badge {
-      display: inline-block;
-      background: #1a1a2e;
-      border: 1px solid #7582F4;
-      border-radius: 8px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      color: #7582F4;
-      margin-bottom: 24px;
+    .privacy-box h3 { font-size: 1.1rem; font-weight: 700; color: var(--accent2); margin: 24px 0 8px; }
+    .privacy-box h3:first-child { margin-top: 0; }
+    .privacy-box p { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+    .privacy-box ul { padding-left: 20px; }
+    .privacy-box li { font-size: 0.9rem; color: var(--muted); line-height: 1.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
     }
-    .card {
-      background: #1a1a1a;
-      border-radius: 12px;
-      padding: 20px;
+    .footer-inner { max-width: 960px; margin: 0 auto; }
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 16px;
-      border: 1px solid #2a2a2a;
+      text-decoration: none;
     }
-    .card p { margin: 0; }
-    footer { margin-top: 48px; font-size: 0.8rem; color: #555; text-align: center; }
+    .footer-logo-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .footer-logo-text { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .privacy-box { padding: 24px; }
+    }
   </style>
 </head>
 <body>
 
-  <h1>XSpeed</h1>
-  <div class="badge">Internet Speed Tester</div>
+  <!-- background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
 
-  <p>
-    XSpeed is a fast, accurate, and beautifully designed internet speed test app
-    for iOS. Test your download speed, upload speed, ping, and jitter — all in seconds.
-  </p>
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">⚡</div>
+        <span class="nav-logo-text">XSpeed</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <h2>Contact Support</h2>
-  <div class="card">
-    <p>
-      Have a question or issue? Reach us at:<br/><br/>
-      <a href="mailto:atifbosan63@gmail.com">atifbosan63@gmail.com</a>
-    </p>
+  <!-- ── HERO ── -->
+  <div class="wrapper">
+    <div class="hero">
+      <div class="hero-badge">Available on the App Store</div>
+      <h1>XSpeed Support Center</h1>
+      <p>Find answers, get help, and learn everything about XSpeed — the fastest and most accurate internet speed tester for iOS.</p>
+      <div class="hero-actions">
+        <a href="mailto:atifbosan63@gmail.com" class="btn btn-primary">✉ Email Support</a>
+        <a href="#faq" class="btn btn-outline">Browse FAQ</a>
+      </div>
+    </div>
+
+    <!-- ── STATS ── -->
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-number">&lt; 15s</span>
+        <span class="stat-label">Test Completion Time</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">4</span>
+        <span class="stat-label">Metrics Measured</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Private — No Data Stored</span>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ── FEATURES ── -->
+    <div class="section" id="features">
+      <div class="section-header">
+        <span class="section-tag">What's Inside</span>
+        <h2 class="section-title">Everything You Need to Know About Your Network</h2>
+        <p class="section-sub">XSpeed measures every aspect of your internet connection in one beautiful interface.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⬇</div>
+          <div class="feature-title">Download Speed</div>
+          <div class="feature-desc">Accurate real-time download speed measurement using multi-threaded connections for reliable results.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⬆</div>
+          <div class="feature-title">Upload Speed</div>
+          <div class="feature-desc">Measure how fast your device can send data — critical for video calls, uploads, and cloud sync.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📡</div>
+          <div class="feature-title">Ping & Jitter</div>
+          <div class="feature-desc">Track latency and network stability — essential metrics for gaming and real-time applications.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">Speed History</div>
+          <div class="feature-desc">All your past test results saved locally so you can track your ISP performance over time.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎮</div>
+          <div class="feature-title">Game Ping Test</div>
+          <div class="feature-desc">Test your ping to popular gaming servers and see if your connection is ready for competitive play.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📶</div>
+          <div class="feature-title">Stability Monitor</div>
+          <div class="feature-desc">Monitor connection consistency over time to detect drops, spikes, and instability patterns.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ── FAQ ── -->
+    <div class="section" id="faq">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Quick answers to the most common questions about XSpeed.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Why does the speed test show lower speeds than my plan?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">Speed test results depend on your current network conditions, distance to the test server, device hardware, and how many devices are sharing your connection. Try closing background apps, moving closer to your Wi-Fi router, and running the test again for more accurate results.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How much mobile data does a speed test use?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">A typical speed test uses between 5 MB and 25 MB of data depending on your connection speed. On faster connections, more data is transferred to get an accurate reading. We recommend using Wi-Fi if you have a limited data plan.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Does XSpeed store or share my data?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">No. XSpeed does not collect, transmit, or store any personal data on external servers. Your speed test history is saved locally on your device only and is never shared with anyone.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Why is my ping high even on a fast connection?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">High ping is usually caused by physical distance to the server, network congestion, or router issues — not download/upload speed. Try testing at different times of day or restarting your router if you consistently see high latency.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can I use XSpeed on iPad?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">Yes! XSpeed is fully optimized for both iPhone and iPad with a responsive layout that adapts beautifully to all screen sizes.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How do I delete my test history?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">Your test history is stored locally on your device. You can clear it from within the app's History section. Deleting the app will also permanently remove all stored results.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What does "Jitter" mean?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">Jitter measures the variation in ping over time. A low jitter value means your connection is stable and consistent, which is important for video calls, gaming, and VoIP. High jitter can cause stuttering and poor call quality even if your average ping seems acceptable.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ── PRIVACY ── -->
+    <div class="section" id="privacy">
+      <div class="section-header">
+        <span class="section-tag">Privacy Policy</span>
+        <h2 class="section-title">Your Privacy is Our Priority</h2>
+        <p class="section-sub">Simple, honest, and transparent about how XSpeed handles your data.</p>
+      </div>
+      <div class="privacy-box">
+        <h3>Data We Collect</h3>
+        <p>XSpeed does <strong>not</strong> collect any personally identifiable information. No account is required to use the app. We do not have access to your name, email, location, or any personal details.</p>
+
+        <h3>Speed Test Results</h3>
+        <p>Speed test results (download speed, upload speed, ping, jitter) are stored <strong>locally on your device only</strong>. This data never leaves your device and is not transmitted to our servers.</p>
+
+        <h3>Analytics</h3>
+        <p>XSpeed may use Apple's built-in crash reporting to help us identify and fix technical issues. This data is anonymous and handled entirely by Apple in accordance with their privacy policy.</p>
+
+        <h3>Third-Party Services</h3>
+        <p>Speed tests are conducted by connecting to public test servers. These servers may log your IP address temporarily as part of normal server operation, which is outside our control. No personal data is shared with any advertising networks or data brokers.</p>
+
+        <h3>Children's Privacy</h3>
+        <p>XSpeed does not knowingly collect any data from children under 13. The app contains no advertising and no in-app purchases.</p>
+
+        <h3>Contact</h3>
+        <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:atifbosan63@gmail.com" style="color:var(--accent);">atifbosan63@gmail.com</a>. Last updated: April 2026.</p>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- ── CONTACT ── -->
+    <div class="section" id="contact">
+      <div class="section-header">
+        <span class="section-tag">Get in Touch</span>
+        <h2 class="section-title">We're Here to Help</h2>
+        <p class="section-sub">Can't find your answer above? Reach out and we'll get back to you.</p>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:atifbosan63@gmail.com" class="contact-card">
+          <span class="contact-icon">✉️</span>
+          <div class="contact-title">Email Support</div>
+          <div class="contact-detail">atifbosan63@gmail.com</div>
+        </a>
+        <a href="https://apps.apple.com/app/id6762279106" class="contact-card" target="_blank" rel="noopener">
+          <span class="contact-icon">⭐</span>
+          <div class="contact-title">Rate on App Store</div>
+          <div class="contact-detail">Share your experience</div>
+        </a>
+      </div>
+    </div>
   </div>
 
-  <h2>Frequently Asked Questions</h2>
-
-  <div class="card">
-    <p><strong>Why does my speed test show lower speeds than expected?</strong></p>
-    <p style="margin-top:8px;">Speed test results depend on your current network conditions, distance from the test server, and device performance. Try closing background apps and running the test again.</p>
-  </div>
-
-  <div class="card">
-    <p><strong>Does XSpeed use mobile data?</strong></p>
-    <p style="margin-top:8px;">Yes, running a speed test will use a small amount of data (typically 5–20 MB per test). We recommend using Wi-Fi if you have a limited data plan.</p>
-  </div>
-
-  <div class="card">
-    <p><strong>How accurate is XSpeed?</strong></p>
-    <p style="margin-top:8px;">XSpeed uses multiple test servers and real-time data to give you the most accurate results possible. Results may vary slightly between tests due to real-world network fluctuations.</p>
-  </div>
-
-  <div class="card">
-    <p><strong>Is my data private?</strong></p>
-    <p style="margin-top:8px;">XSpeed does not collect or store any personal data. Speed test results are stored locally on your device only.</p>
-  </div>
-
+  <!-- ── FOOTER ── -->
   <footer>
-    &copy; 2026 XSpeed. All rights reserved.
+    <div class="footer-inner">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-icon">⚡</div>
+        <span class="footer-logo-text">XSpeed</span>
+      </a>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:atifbosan63@gmail.com">atifbosan63@gmail.com</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 XSpeed. All rights reserved. Available on the iOS App Store.</p>
+    </div>
   </footer>
 
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      // open this one if it wasn't open
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
 </body>
 </html>
